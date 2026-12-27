@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BINTANG SURYA JAYA</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0d0f14;color:#fff;margin:0;padding:18px}
+.toko{text-align:center;background:#171a22;border:1px solid #2a2f3d;border-radius:20px;padding:16px 12px;margin-bottom:16px}
+.toko .bintang{font-size:34px}
+.toko h1{margin:4px 0;font-size:24px;color:#ff8c00}
+.toko p{margin:4px 0;color:#c7ccd8;font-size:13px;line-height:1.45}
+.judul{display:flex;gap:12px;align-items:center;margin:6px 2px 16px}
+.ikon{font-size:32px;background:#1d1208;border:1px solid #ff8c00;border-radius:16px;padding:10px}
+.judul h2{margin:0;font-size:26px;line-height:1.1}
+.judul h2 span{color:#ff7a00}
+.judul p{margin:4px 0 0;color:#9aa3b2;font-size:14px}
+.micBox{background:radial-gradient(circle at 50% 35%,#5a2100,#171a22 65%);border:1px solid #ff6a00;border-radius:24px;padding:24px 14px;text-align:center}
+#mic{width:118px;height:118px;border-radius:50%;border:0;background:linear-gradient(#ffa200,#ff4d00);color:#fff;font-size:54px;box-shadow:0 0 35px #ff6a0088;cursor:pointer}
+.micBox h3{font-size:27px;margin:16px 0 4px}
+.micBox p{color:#c7ccd8;margin:4px 0}
+#ucapan{display:inline-block;background:#242936;color:#dbe1ee;border-radius:50px;padding:8px 14px;font-size:13px;margin-top:8px}
+.manual{display:flex;gap:6px;margin:14px 0}
+input{flex:1;min-width:0;font-size:15px;padding:12px;border-radius:12px;border:1px solid #2a2f3d;background:#171a22;color:#fff}
+button{cursor:pointer;border:0}
+.manual button{background:#ff8c00;color:#fff;border-radius:12px;padding:0 16px;font-weight:bold}
+.kepala{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 10px}
+.kepala h3{margin:0;font-size:21px}
+#jmlItem{background:#12351f;color:#35e07a;padding:5px 12px;border-radius:50px;font-size:13px}
+.item{background:#202634;border:1px solid #2c3447;border-radius:16px;padding:14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.item b{font-size:17px;white-space:nowrap}
+.item small{color:#9aa3b2}
+.titik{flex:1;border-bottom:2px dotted #556078;margin:0 4px 4px}
+.hapus{background:none;font-size:17px;padding:2px}
+#totalBox{background:linear-gradient(90deg,#159947,#25c95e);border-radius:20px;padding:18px;display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+#totalBox small{color:#dfffe9}
+#total{font-size:29px;font-weight:bold}
+.aksi{width:100%;text-align:left;border-radius:18px;padding:16px;margin:7px 0;font-size:18px;font-weight:bold}
+.aksi small{display:block;font-weight:normal;font-size:13px;margin-top:3px}
+#simpanNota{background:linear-gradient(90deg,#ff8c00,#ff5a00);color:#fff}
+#simpanNota small{color:#ffe8d1}
+#printNota{background:#fff;color:#111}
+#printNota small{color:#666}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#copyWA{background:#1fae55;color:#fff}
+#copyWA small{color:#dfffe9}
+#hapusSemua{background:#202634;color:#fff;border:1px solid #2c3447}
+#hapusSemua small{color:#9aa3b2}
+.notaCard{background:#171a22;border:1px solid #2a2f3d;border-radius:16px;padding:12px 14px;margin:8px 0}
+.notaTop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.notaMeta{color:#9aa3b2;font-size:12px;margin-top:4px}
+.kecil{background:#2c3447;color:#fff;border-radius:50px;padding:6px 11px;font-size:12px;margin-left:4px}
+.kaki{text-align:center;color:#778091;font-size:13px;margin:16px 0 4px}
+@media print{
+  body{background:#fff;color:#000;padding:0;font-family:monospace}
+  .micBox,.manual,.aksi,.dua,.hapus,.kecil,.kaki,#daftarNota,.kepala:last-of-type{display:none}
+  .toko,.item,#totalBox{background:#fff;color:#000;border:none;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<div class="toko">
+  <div class="bintang">⭐</div>
+  <h1>BINTANG SURYA JAYA</h1>
+  <p>Jl. Desa Klari, Dusun Kopo Kulon RT 09/02<br>
+  Desa Klari, Kec. Klari, Kab. Karawang<br>
+  HP: 085779078884 / 08561339404</p>
+</div>
+
+<div class="judul">
+  <div class="ikon">🎤🧮</div>
+  <div>
+    <h2>Kalkulator Suara<br><span>Belanja</span></h2>
+    <p>Hitung belanja cukup dengan bicara</p>
+  </div>
+</div>
+
+<div class="micBox">
+  <button id="mic">🎤</button>
+  <h3>Ngomong Barang</h3>
+  <p>Ketuk lalu sebutkan belanjaanmu</p>
+  <div id="ucapan">🔊 Contoh: "Kol 13 ribu, Cabai 15 ribu..."</div>
+</div>
+
+<div class="manual">
+  <input id="namaManual" placeholder="Nama barang">
+  <input id="hargaManual" type="number" placeholder="Harga">
+  <button id="tambahManual">+ Tambah</button>
+</div>
+
+<div class="kepala"><h3>🛒 Daftar Belanja</h3><span id="jmlItem">0 item</span></div>
+<div id="daftar"></div>
+
+<div id="totalBox">
+  <div><b>TOTAL</b><br><small id="jmlTotal">0 item belanja</small></div>
+  <div id="total">Rp 0</div>
+</div>
+
+<button class="aksi" id="simpanNota">💾 Simpan Nota<small>Simpan biar bisa dibuka lagi</small></button>
+<button class="aksi" id="printNota">🖨️ Print Nota 58mm<small>Cetak struk belanja</small></button>
+
+<div class="dua">
+  <button class="aksi" id="copyWA">💬 Kirim ke WhatsApp<small>Pilih kontak / grup tujuan</small></button>
+  <button class="aksi" id="hapusSemua">🔄 Belanja Baru<small>Hapus &amp; mulai lagi</small></button>
+</div>
+
+<div class="kepala"><h3>📁 Nota Tersimpan</h3></div>
+<div id="daftarNota"></div>
+<div class="kaki">Suara • Otomatis • Cepat</div>
+
+<script>
+const ucapanEl=document.getElementById('ucapan');
+const rp=n=>'Rp '+Number(n).toLocaleString('id-ID');
+const angka=n=>Number(n).toLocaleString('id-ID');
+let items=JSON.parse(localStorage.getItem('itemsBelanja')||'[]');
+let notaTersimpan=JSON.parse(localStorage.getItem('notaTersimpan')||'[]');
+
+function parseHarga(teks){
+  let clean=' '+teks.toLowerCase().replace(/,/g,' ')+' ';
+  const s={nol:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9};
+  const m=clean.match(/(\d[\d.]*)\s*(ribu|rb|juta)?/);
+  if(m){
+    let n=parseInt(m[1].replaceAll('.',''),10);
+    if(m[2]==='ribu'||m[2]==='rb')n*=1000;
+    if(m[2]==='juta')n*=1000000;
+    return{harga:n,sisa:clean.replace(m[0],' ').trim()};
+  }
+  const pola=[
+    [/seratus\s*ribu/,()=>100000],
+    [/seribu/,()=>1000],
+    [/(satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)\s+belas\s+ribu/,c=>(10+s[c[1]])*1000],
+    [/(satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)\s+puluh\s+(satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)\s+ribu/,c=>(s[c[1]]*10+s[c[2]])*1000],
+    [/(satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)\s+puluh\s+ribu/,c=>s[c[1]]*10000],
+    [/(satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)\s+ribu/,c=>s[c[1]]*1000],
+    [/(satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)\s+ratus/,c=>s[c[1]]*100]
+  ];
+  for(const[regex,hitung]of pola){
+    const c=clean.match(regex);
+    if(c)return{harga:hitung(c),sisa:clean.replace(c[0],' ').trim()};
+  }
+  return{harga:null,sisa:clean.trim()};
+}
+
+function rapikanNama(s){
+  return s.replace(/\b(rp|rupiah|harga|sebesar)\b/g,' ').trim()
+    .replace(/\b\w/g,c=>c.toUpperCase())||'Barang';
+}
+function totalItems(){return items.reduce((a,x)=>a+x.harga,0)}
+
+function tampil(){
+  const daftar=document.getElementById('daftar');
+  daftar.innerHTML=items.length?'':'<p style="color:#9aa3b2">Belum ada barang</p>';
+  items.forEach((it,i)=>{
+    const div=document.createElement('div');
+    div.className='item';
+    div.innerHTML=`<span>🛍️ ${it.nama}</span><span class="titik"></span>
+      <span><small>Rp</small> <b>${angka(it.harga)}</b>
+      <button class="hapus" data-a="edit">✏️</button>
+      <button class="hapus" data-a="hapus">🗑️</button></span>`;
+    div.querySelector('[data-a=edit]').onclick=()=>{
+      const namaBaru=prompt('Nama barang:',it.nama);
+      if(namaBaru===null)return;
+      const hargaBaru=prompt('Harga '+namaBaru+':',it.harga);
+      if(hargaBaru===null)return;
+      const harga=parseInt(String(hargaBaru).replace(/[^\d]/g,''),10);
+      if(!namaBaru.trim()||isNaN(harga)){alert('Nama / harga belum bener');return}
+      items[i]={nama:rapikanNama(namaBaru),harga};
+      simpan();
+    };
+    div.querySelector('[data-a=hapus]').onclick=()=>{items.splice(i,1);simpan()};
+    daftar.appendChild(div);
+  });
+  document.getElementById('total').textContent=rp(totalItems());
+  document.getElementById('jmlItem').textContent=items.length+' item';
+  document.getElementById('jmlTotal').textContent=items.length+' item belanja';
+}
+
+function simpan(){
+  localStorage.setItem('itemsBelanja',JSON.stringify(items));
+  tampil();
+}
+
+function tambahItem(nama,harga){
+  nama=rapikanNama(nama);
+  items.push({nama,harga:Number(harga)});
+  simpan();
+  if('speechSynthesis' in window){
+    const suara=new SpeechSynthesisUtterance(nama+' '+harga+', total '+totalItems());
+    suara.lang='id-ID';
+    speechSynthesis.speak(suara);
+  }
+}
+
+document.getElementById('mic').onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert('Pakai Chrome ya');return}
+  const rec=new SR();
+  rec.lang='id-ID';
+  ucapanEl.textContent='Mendengarkan... sebut barang + harga';
+  rec.onresult=e=>{
+    const teks=e.results[0][0].transcript;
+    ucapanEl.textContent='🔊 "'+teks+'"';
+    const{harga,sisa}=parseHarga(teks);
+    if(harga===null){ucapanEl.textContent='Harganya nggak kedengeran, coba lagi';return}
+    tambahItem(sisa,harga);
+  };
+  rec.onerror=()=>ucapanEl.textContent='Suara tidak terdengar, coba lagi';
+  rec.start();
+};
+
+document.getElementById('tambahManual').onclick=()=>{
+  const nama=document.getElementById('namaManual').value;
+  const harga=document.getElementById('hargaManual').value;
+  if(nama&&harga){
+    tambahItem(nama,harga);
+    document.getElementById('namaManual').value='';
+    document.getElementById('hargaManual').value='';
+  }
+};
+
+document.getElementById('hapusSemua').onclick=()=>{
+  if(confirm('Mulai belanja baru?')){items=[];simpan()}
+};
+
+function formatTeksNota(list,tanggal){
+  const garis='------------------------------';
+  const rows=list.map(it=>`${it.nama} : ${rp(it.harga)}`);
+  const total=list.reduce((a,x)=>a+x.harga,0);
+  return [
+    'BINTANG SURYA JAYA',
+    'Jl. Desa Klari, Dusun Kopo Kulon RT 09/02',
+    'HP: 085779078884 / 08561339404',
+    tanggal?`Tanggal: ${tanggal}`:'',
+    garis,
+    ...rows,
+    garis,
+    `TOTAL: ${rp(total)}`
+  ].filter(Boolean).join('\n');
+}
+
+function tampilNota(){
+  const wrap=document.getElementById('daftarNota');
+  wrap.innerHTML=notaTersimpan.length?'':'<p style="color:#9aa3b2">Belum ada nota tersimpan</p>';
+  notaTersimpan.forEach((n,idx)=>{
+    const div=document.createElement('div');
+    div.className='notaCard';
+    const total=n.items.reduce((a,x)=>a+x.harga,0);
+    div.innerHTML=`<div class="notaTop">
+      <div><b>${rp(total)}</b> <span class="notaMeta">(${n.items.length} item)</span></div>
+      <div>
+        <button class="kecil" data-a="muat">Buka</button>
+        <button class="kecil" data-a="hapusNota">Hapus</button>
+      </div>
+    </div>
+    <div class="notaMeta">${n.tanggal}</div>`;
+    div.querySelector('[data-a=muat]').onclick=()=>{
+      items=JSON.parse(JSON.stringify(n.items));
+      simpan();
+    };
+    div.querySelector('[data-a=hapusNota]').onclick=()=>{
+      notaTersimpan.splice(idx,1);
+      localStorage.setItem('notaTersimpan',JSON.stringify(notaTersimpan));
+      tampilNota();
+    };
+    wrap.appendChild(div);
+  });
+}
+
+document.getElementById('simpanNota').onclick=()=>{
+  if(!items.length){alert('Daftar belanja masih kosong');return}
+  const tanggal=new Date().toLocaleString('id-ID');
+  notaTersimpan.unshift({tanggal,items:JSON.parse(JSON.stringify(items))});
+  localStorage.setItem('notaTersimpan',JSON.stringify(notaTersimpan));
+  tampilNota();
+  alert('Nota tersimpan');
+};
+
+document.getElementById('printNota').onclick=()=>{
+  if(!items.length){alert('Daftar belanja masih kosong');return}
+  window.print();
+};
+
+document.getElementById('copyWA').onclick=()=>{
+  if(!items.length){alert('Daftar belanja masih kosong');return}
+  const teks=formatTeksNota(items,new Date().toLocaleString('id-ID'));
+  const url='https://wa.me/?text='+encodeURIComponent(teks);
+  window.open(url,'_blank');
+};
+
+tampil();
+tampilNota();
+</script>
+</body>
+</html>
